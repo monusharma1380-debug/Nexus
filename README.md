@@ -11,8 +11,3 @@ python -m venv .venv
 .venv\Scripts\python app.py
 ```
 
-## Deploy
-On Vercel set `GROQ_API_KEY`, `SECRET_KEY` and `DATABASE_URL` (Neon pooled string).
-
-## Limits
-4 MB and 100 pages per PDF. Long ranges are trimmed (the answer lists pages used). No OCR. AI can be wrong.
