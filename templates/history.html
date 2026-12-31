@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h2 class="h1">Study history</h2>
+{% for e, d in rows %}<details class="card"><summary>{{ e.title }} <a href="/doc/{{ d.id }}">{{ d.name }}</a></summary><p class="answer">{{ e.answer }}</p></details>{% else %}<p class="text-dark-on-surface-variant">Nothing here yet.</p>{% endfor %}{% endblock %}

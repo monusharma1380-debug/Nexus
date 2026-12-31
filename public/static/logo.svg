@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 36 36" fill="none" aria-label="Nexus logo">
+              <path d="M4 9.5L18 12.5L32 9.5V27.5L18 30.5L4 27.5V9.5Z" stroke="#4b5060" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M18 12.5V30.5" stroke="#4b5060" stroke-width="1.5"></path>
+              <path d="M10.5 24V13L25.5 24V13" stroke="#E0E2EC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="10.5" cy="13" r="2.75" fill="#F43F5E"></circle>
+              <circle cx="10.5" cy="24" r="2.75" fill="#E0E2EC"></circle>
+              <circle cx="25.5" cy="24" r="2.75" fill="#06B6D4"></circle>
+              <circle cx="25.5" cy="13" r="2.75" fill="#E0E2EC"></circle>
+            </svg>

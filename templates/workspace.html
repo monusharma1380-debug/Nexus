@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<div class="grid lg:grid-cols-2 gap-gutter-md items-start">
+<section class="card max-h-screen overflow-auto"><h1 class="font-title text-title-md flex gap-gutter-sm mb-gutter-md"><span class="material-symbols-outlined text-dark-secondary">picture_as_pdf</span>{{ doc.name }}</h1>{% for p in doc.pages %}<small class="font-mono">Page {{ loop.index }}</small><p class="answer mb-gutter-lg">{{ p }}</p>{% endfor %}</section>
+<section class="flex flex-col gap-gutter-md"><form id="f" class="card flex flex-col gap-gutter-sm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="task" value="explain"><div class="flex flex-wrap gap-gutter-xs">{% for t in tasks %}<button type="button" data-t="{{ t }}" class="ghost {{ 'on' if t == 'explain' }}">{{ "Mind map" if t == "mindmap" else t|capitalize }}</button>{% endfor %}</div>
+<div class="flex flex-wrap items-center gap-gutter-sm"><select class="field !w-auto flex-1" name="style">{% for s in styles %}<option>{{ s }}</option>{% endfor %}</select><select class="field !w-auto flex-1" name="language">{% for l in languages %}<option>{{ l }}</option>{% endfor %}</select></div>
+<div class="flex flex-wrap items-center gap-gutter-sm">Pages <input class="field !w-24" type="number" name="start" value="1" min="1"> to <input class="field !w-24" type="number" name="end" value="{{ doc.pages|length }}" min="1"></div>
+<textarea class="field" rows="3" name="question" placeholder="Your question (for Chat) or a topic"></textarea><button class="btn" id="go">Go</button></form>
+<div class="card"><div class="flex flex-wrap items-center gap-gutter-sm"><button class="ghost" id="listen">Listen</button><button class="ghost" id="stop">Stop</button><button class="ghost" id="copy">Copy</button><button class="ghost" id="save">Download</button></div><p id="out" class="answer">Pick a task and press Go.</p></div>
+<h3>History</h3>{% for e in doc.history %}<details class="card"><summary>{{ e.title }}</summary><p class="answer">{{ e.answer }}</p></details>{% endfor %}</section></div>
+<script>const $=id=>document.getElementById(id),f=$("f"),out=$("out");
+f.onsubmit=async e=>{e.preventDefault();const b=$("go");b.disabled=true;out.textContent="Thinking…";
+try{const r=await fetch("/doc/{{ doc.id }}/ai",{method:"POST",body:new FormData(f)});const d=await r.json();out.textContent=d.answer||d.error}catch{out.textContent="Request failed. Refresh and try again."}b.disabled=false};
+const codes={English:"en-IN",Hindi:"hi-IN",Hinglish:"hi-IN",Bengali:"bn-IN",Marathi:"mr-IN",Tamil:"ta-IN",Telugu:"te-IN",Spanish:"es-ES",French:"fr-FR"};
+f.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{f.task.value=b.dataset.t;f.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b))});
+$("listen").onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(out.textContent);u.lang=codes[f.language.value];speechSynthesis.speak(u)};
+$("stop").onclick=()=>speechSynthesis.cancel();$("copy").onclick=()=>navigator.clipboard.writeText(out.textContent);
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out.textContent],{type:"text/plain"}));a.download="nexus-notes.txt";a.click()};</script>{% endblock %}
